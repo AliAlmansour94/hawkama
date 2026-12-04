@@ -1,0 +1,25 @@
+{
+  "configured": false,
+  "org_name": "",
+  "letterhead_docx": "",
+  "header_image": "",
+  "footer_image": "",
+  "font": "Sakkal Majalla",
+  "font_size": 14,
+  "accent_color": "1F3A5F",
+  "table_header_fill": "DCE3EC",
+  "annual_revenue_tier": "",
+  "bylaws_rules": {
+    "board_quorum": "",
+    "board_majority": "",
+    "ga_notice": "",
+    "ga_quorum": ""
+  },
+  "bodies": {},
+  "meeting_numbering": "رقم (ن) لعام السنة",
+  "storage": {
+    "drive_folder": "",
+    "register": "memory"
+  },
+  "notes": []
+}
