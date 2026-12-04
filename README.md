@@ -4,6 +4,12 @@
 
 **سكيل لـ Claude يغطي دورة الحوكمة في الجمعيات الأهلية السعودية: من جدول الأعمال، إلى المحضر، إلى متابعة القرارات، إلى تدقيق اللوائح والسياسات مقابل قواعد المركز الوطني لتنمية القطاع غير الربحي.**
 
+<p align="center">
+<a href="https://claude.ai/customize/skills"><img src="https://img.shields.io/badge/2-Add_to_Claude-D97757?style=for-the-badge" alt="٢ أضفه إلى Claude"></a>
+&nbsp;
+<a href="https://github.com/A0794/hawkama/releases/latest/download/hawkama.skill"><img src="https://img.shields.io/badge/1-Download_skill-6E56CF?style=for-the-badge" alt="١ حمّل السكيل"></a>
+</p>
+
 | المحضر | تقرير التدقيق |
 |---|---|
 | ![محضر](examples/sample-minutes.png) | ![تدقيق](examples/sample-audit.png) |
@@ -41,14 +47,22 @@
 
 بعدها **يفحص تشكيل لجانك** مقابل القواعد مباشرة، ويعطيك **نسخة من السكيل مخصصة لجهتك** ترفعها مرة وحدة.
 
-## التركيب
+## التركيب (ضغطتين)
 
-1. نزّل المستودع (**Code** ثم **Download ZIP**).
-2. اضغط مجلد `hawkama` لحاله كملف zip.
-3. في Claude ارفعه من قسم **Skills** في الإعدادات (قد تحتاج تفعيل السكيلات في حسابك أو من مدير المؤسسة).
-4. ابدأ محادثة: `/hawkama` أو "اكتب محضر اجتماع لجنة المراجعة من هذا التفريغ".
+1. **اضغط الزر البنفسجي ١** فوق، وبينزل لك ملف `hawkama.skill`.
+2. **اضغط الزر البرتقالي ٢**، بيفتح لك صفحة السكيلات في Claude. اضغط **+** ثم **Upload a skill** واختر الملف.
+3. **اكتب `/hawkama`** في أي محادثة، وهو يكمل الإعداد معك بالأسئلة.
 
-**في Claude Code:** انسخ مجلد `hawkama` إلى `~/.claude/skills/`.
+> السكيلات تحتاج اشتراك Claude مدفوع. وإذا ما ظهرت الصفحة، فعّل السكيلات من الإعدادات أو اطلبها من مدير المؤسسة.
+
+<details>
+<summary>لمستخدمي Claude Code</summary>
+
+```bash
+git clone https://github.com/A0794/hawkama.git
+cp -r hawkama/hawkama ~/.claude/skills/
+```
+</details>
 
 ## أمثلة طلبات
 
