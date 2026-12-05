@@ -146,6 +146,11 @@ def repeat_header(row):
     trPr.append(OxmlElement('w:tblHeader'))
 
 
+def no_split(row):
+    trPr = row._tr.get_or_add_trPr()
+    trPr.insert(0, OxmlElement('w:cantSplit'))
+
+
 def base_document(cfg, cfg_dir):
     lh = asset(cfg_dir, cfg.get('letterhead_docx'))
     if lh:
@@ -164,12 +169,17 @@ def base_document(cfg, cfg_dir):
     sec.top_margin = Cm(4.2 if hdr_img else 2.2)
     sec.bottom_margin = Cm(3 if ftr_img else 2)
     width = sec.page_width - Cm(1.2)
+    bleed = int((sec.left_margin - Cm(0.6)) / 360000 * 567)  # extend paragraph into margins so image stays centred
+
+    def widen(p):
+        ind = OxmlElement('w:ind'); ind.set(qn('w:start'), str(-bleed)); ind.set(qn('w:end'), str(-bleed))
+        ppr(p).insert(len(ppr(p)) - 1, ind)
     if hdr_img:
-        p = sec.header.paragraphs[0]; set_par(p, CENTER)
+        p = sec.header.paragraphs[0]; set_par(p, CENTER); widen(p)
         p.add_run().add_picture(hdr_img, width=width)
         sec.header_distance = Cm(0.3)
     if ftr_img:
-        p = sec.footer.paragraphs[0]; set_par(p, CENTER)
+        p = sec.footer.paragraphs[0]; set_par(p, CENTER); widen(p)
         p.add_run().add_picture(ftr_img, width=width)
         sec.footer_distance = Cm(0.3)
     return doc, bool(hdr_img)
@@ -214,6 +224,8 @@ class Builder:
         set_par(self.doc.add_paragraph(), START, after=2)
 
     def table(self, headers, rows, widths=None, small=True, status_col=None, borders=True, bold_first=False):
+        if not headers and not rows:
+            sys.exit('table block needs headers or rows')
         n = len(headers) if headers else len(rows[0])
         widths = widths or [1] * n
         tot = float(sum(widths))
@@ -233,6 +245,8 @@ class Builder:
         for ri, row in enumerate(rows):
             for ci in range(n):
                 val = row[ci] if ci < len(row) else ''
+                if ci == 0:
+                    no_split(t.rows[r0 + ri])
                 c = t.cell(r0 + ri, ci); c.width = Cm(cw[ci])
                 short = len(str(val)) <= 14
                 p = set_par(c.paragraphs[0], CENTER if short else START, before=1, after=1)
@@ -278,7 +292,8 @@ class Builder:
             p = set_par(c.add_paragraph(), CENTER, after=1, keep=True)
             run(p, person.get('name', ''), self.font, self.size)
             if person.get('tag'):
-                run(p, f' ({person["tag"]})', self.font, self.small - 2)
+                p = set_par(c.add_paragraph(), CENTER, after=1, keep=True)
+                run(p, f'({person["tag"]})', self.font, self.small - 2)
             p = set_par(c.add_paragraph(), CENTER, before=6, after=6)
             run(p, f'{label}: ....................', self.font, self.small, color='777777')
 
@@ -322,10 +337,13 @@ def _sort(el, order):
 
 
 def tidy(doc):
-    root = doc.element.body
-    for tag, order in (('w:pPr', PPR_ORDER), ('w:tblPr', TBL_ORDER), ('w:tcPr', TC_ORDER), ('w:rPr', RPR_ORDER)):
-        for el in root.iter(qn(tag)):
-            _sort(el, order)
+    roots = [doc.element.body]
+    for sec in doc.sections:
+        roots += [hf._element for hf in (sec.header, sec.footer) if not hf.is_linked_to_previous]
+    for root in roots:
+        for tag, order in (('w:pPr', PPR_ORDER), ('w:tblPr', TBL_ORDER), ('w:tcPr', TC_ORDER), ('w:rPr', RPR_ORDER)):
+            for el in root.iter(qn(tag)):
+                _sort(el, order)
 
 
 def main():
@@ -343,6 +361,10 @@ def main():
     b = Builder(doc, cfg)
     if spec.get('title'):
         b.title(spec['title'], spec.get('subtitle'))
+    known = {'meta', 'heading', 'paragraph', 'bullets', 'table', 'note', 'signatures', 'page_break', 'spacer'}
+    bad = [blk.get('type') for blk in spec.get('blocks', []) if blk.get('type') not in known]
+    if bad:
+        sys.exit(f'unknown block type(s): {bad}; known: {sorted(known)}')
     for blk in spec.get('blocks', []):
         t = blk.get('type')
         if t == 'meta':
