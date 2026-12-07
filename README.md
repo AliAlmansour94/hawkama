@@ -47,22 +47,39 @@
 
 بعدها **يفحص تشكيل لجانك** مقابل القواعد مباشرة، ويعطيك **نسخة من السكيل مخصصة لجهتك** ترفعها مرة وحدة.
 
-## التركيب (ضغطتين)
+## التركيب
+
+### الطريقة الأسهل
+
+**في Claude (الموقع أو التطبيق): ضغطتين**
 
 1. **اضغط الزر البنفسجي ١** فوق، وبينزل لك ملف `hawkama.skill`.
 2. **اضغط الزر البرتقالي ٢**، بيفتح لك صفحة السكيلات في Claude. اضغط **+** ثم **Upload a skill** واختر الملف.
-3. **اكتب `/hawkama`** في أي محادثة، وهو يكمل الإعداد معك بالأسئلة.
+3. **اكتب `/hawkama`** في أي محادثة.
 
 > السكيلات تحتاج اشتراك Claude مدفوع. وإذا ما ظهرت الصفحة، فعّل السكيلات من الإعدادات أو اطلبها من مدير المؤسسة.
 
-<details>
-<summary>لمستخدمي Claude Code</summary>
+**في Claude Code: خله يثبّتها لك**
+
+افتح Claude Code، وانسخ النص هذا والصقه كامل:
+
+```
+ثبّت لي سكيل «حوكمة» من https://github.com/AliAlmansour94/hawkama
+1. نزّل آخر إصدار: https://github.com/AliAlmansour94/hawkama/releases/latest/download/hawkama.skill (ملف zip).
+2. فك ضغطه، وانسخ مجلد hawkama إلى مجلد سكيلات المستخدم: ~/.claude/skills/ (وفي ويندوز C:\Users\<اسمي>\.claude\skills\). إذا فيه نسخة قديمة استبدلها، لكن خل ملف config.json القديم كما هو إذا كان معبأ.
+3. تأكد إن الملف ~/.claude/skills/hawkama/SKILL.md موجود.
+4. تأكد إن Python 3 ومكتبة python-docx مثبتة (السكربت يحتاجها لبناء المحاضر والتقارير بصيغة Word). إذا ناقصة ثبّتها أو قل لي كيف خطوة خطوة.
+5. في الآخر قل لي: أعد تشغيل Claude Code واكتب /hawkama
+```
+
+بيطلب منك إذن قبل كل أمر، فوافق.
+
+### أو يدويًا في Claude Code
 
 ```bash
 git clone https://github.com/AliAlmansour94/hawkama.git
 cp -r hawkama/hawkama ~/.claude/skills/
 ```
-</details>
 
 ## أمثلة طلبات
 
@@ -93,12 +110,20 @@ hawkama/
   references/rules.md         ملخص القواعد بأرقام المواد والمهل
   references/minutes-guide.md هيكل المحضر وصيغ القرارات
   references/audit-checklist.md  قائمة التدقيق
+  assets/                     مكان الكليشة (الرأس والتذييل)
 examples/                     محضر وتقرير نموذجيان
+CHANGES.md                    سجل التغييرات
 ```
 
 ## المساهمة
 
 تحديثات الأنظمة، وصيغ المحاضر، وبنود التدقيق: افتح Issue أو Pull Request. **التحقق من دقة المراجع النظامية أهم مساهمة.**
+
+## يتكامل مع
+
+- [**خطاب**](https://github.com/AliAlmansour94/khitab): الخطابات الرسمية على كليشة جهتك، كملف Word جاهز.
+- [**Alto**](https://github.com/AliAlmansour94/alto): المساعد التنفيذي: المهام اللي تطلع من المحاضر تنزل في نظامك في Notion، مع ملخص يومي وجلسة أسبوعية.
+- [**حركة**](https://github.com/AliAlmansour94/harakah): فيديوهات موشن جرافيك عمودية بهوية جهتك وتعليق صوتي (في Claude Code).
 
 ## الترخيص
 
